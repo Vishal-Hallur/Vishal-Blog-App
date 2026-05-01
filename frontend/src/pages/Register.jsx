@@ -8,21 +8,37 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await API.post("/auth/register", form);
-    navigate("/login");
+
+    try {
+      const res = await API.post("/auth/register", form);
+
+      alert("User registered successfully");
+
+      navigate("/login");
+    } catch (err) {
+      alert(err.response?.data?.message || "Registration failed");
+      console.log(err);
+    }
   };
 
   return (
     <form onSubmit={handleSubmit}>
-      <input placeholder="Name"
-        onChange={(e) => setForm({...form, name: e.target.value})}
+      <input
+        placeholder="Name"
+        onChange={(e) => setForm({ ...form, name: e.target.value })}
       />
-      <input placeholder="Email"
-        onChange={(e) => setForm({...form, email: e.target.value})}
+
+      <input
+        placeholder="Email"
+        onChange={(e) => setForm({ ...form, email: e.target.value })}
       />
-      <input type="password" placeholder="Password"
-        onChange={(e) => setForm({...form, password: e.target.value})}
+
+      <input
+        type="password"
+        placeholder="Password"
+        onChange={(e) => setForm({ ...form, password: e.target.value })}
       />
+
       <button>Register</button>
     </form>
   );
